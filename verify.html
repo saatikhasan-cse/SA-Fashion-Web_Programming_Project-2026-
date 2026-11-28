@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Verify Email | SA Fashion</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth-page">
+    <main class="auth-card"><a class="brand" href="index.html">SA <span>FASHION</span></a>
+        <h1>Verify your email</h1>
+        <p>Enter the 6-digit code sent to your email.</p>
+        <form id="verifyForm">
+            <div class="otp-boxes">
+                <input inputmode="numeric" maxlength="1" aria-label="OTP digit 1" required>
+                <input inputmode="numeric" maxlength="1" aria-label="OTP digit 2" required>
+                <input inputmode="numeric" maxlength="1" aria-label="OTP digit 3" required>
+                <input inputmode="numeric" maxlength="1" aria-label="OTP digit 4" required>
+                <input inputmode="numeric" maxlength="1" aria-label="OTP digit 5" required>
+                <input inputmode="numeric" maxlength="1" aria-label="OTP digit 6" required>
+            </div><button class="btn full" type="submit">Verify account</button>
+        </form>
+        <p id="verifyMessage" class="message"></p><a href="index.html">Back to login</a>
+    </main>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="verify.js"></script>
+</body>
+
+</html>
