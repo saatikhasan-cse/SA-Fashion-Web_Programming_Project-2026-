@@ -8,7 +8,7 @@ $user = "root";
 $pass = ""; // Default XAMPP password is empty.
 
 try {
-    $pdo = new PDO(
+    $conn = new PDO(
         "mysql:host=$host;dbname=$db;charset=utf8mb4",
         $user,
         $pass,

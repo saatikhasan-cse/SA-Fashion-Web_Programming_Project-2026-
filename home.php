@@ -18,7 +18,15 @@ require "products_data.php";
 
 <body>
   <header class="navbar"><a class="brand" href="home.php">SA <span>FASHION</span></a>
-    <nav><a href="home.php">Home</a><a href="#categories">Categories</a><a href="new_in.php">New Arrivals</a></nav>
+    <nav>
+      <a href="home.php">Home</a><a href="#categories">Categories</a><a href="new_in.php">New Arrivals</a>
+      <?php if (($_SESSION['role'] ?? '') === 'admin'): ?>
+        <a href="admin_panel.php">Admin Panel</a>
+    <?php elseif (isset($_SESSION['user_id'])): ?>
+        <a href="user_panel.php">User Panel</a>
+        <a href="checkout.php">Checkout</a>
+    <?php endif; ?>
+    </nav>
     <div class="nav-right"><span>Hello, <?= htmlspecialchars($_SESSION["user_name"]) ?></span><button id="cartOpen" class="cart-button">Cart (<b id="cartCount">0</b>)</button><a href="logout.php">Logout</a></div>
   </header>
   <section class="hero atik-hero">

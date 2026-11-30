@@ -1,0 +1,67 @@
+===================================================================
+SA FASHION — INTEGRATION GUIDE (STEP 8: UPDATE login.php & home.php)
+===================================================================
+NOTE: This ZIP does NOT overwrite your existing login.php or home.php
+so your current authentication and storefront code stay safe.
+
+Follow these 3 quick steps after extracting this ZIP into your
+project root folder (where config.php and home.php are located):
+
+-------------------------------------------------------------------
+STEP A: UPDATE DATABASE (phpMyAdmin)
+-------------------------------------------------------------------
+1. Open phpMyAdmin and select your SA Fashion database.
+2. Go to the "Import" tab and import: update_database.sql
+3. To make your own account an Admin, run this query in the SQL tab
+   (replace with your registered email):
+
+   UPDATE users SET role = 'admin' WHERE email = 'your-admin-email@example.com';
+
+-------------------------------------------------------------------
+STEP B: UPDATE YOUR EXISTING login.php
+-------------------------------------------------------------------
+In login.php, after verifying the user's password successfully,
+make sure these session variables are set and redirect by role:
+
+    $_SESSION['user_id']    = $user['id'];
+    $_SESSION['user_name']  = $user['name'];   // Use $user['username'] if your column is named username
+    $_SESSION['user_email'] = $user['email'];
+    $_SESSION['role']       = $user['role'] ?? 'user';
+
+    if ($_SESSION['role'] === 'admin') {
+        header("Location: admin_panel.php");
+    } else {
+        header("Location: user_panel.php");
+    }
+    exit();
+
+(Note: If your login.php returns JSON for AJAX/auth.js instead of
+PHP header redirects, return 'role' => $_SESSION['role'] in your
+JSON response and redirect in auth.js:
+  window.location.href = (res.role === 'admin') ? 'admin_panel.php' : 'user_panel.php';
+)
+
+-------------------------------------------------------------------
+STEP C: UPDATE YOUR EXISTING home.php
+-------------------------------------------------------------------
+Add these links inside your navigation bar in home.php:
+
+    <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin'): ?>
+        <a href="admin_panel.php">Admin Panel</a>
+    <?php elseif (isset($_SESSION['user_id'])): ?>
+        <a href="user_panel.php">User Panel</a>
+        <a href="checkout.php">Checkout</a>
+    <?php endif; ?>
+
+-------------------------------------------------------------------
+INCLUDED FILES IN THIS PACKAGE:
+-------------------------------------------------------------------
+1. update_database.sql              - Database tables & role column
+2. admin_panel.php                  - Admin Dashboard & All Orders
+3. user_panel.php                   - User Dashboard & My Orders
+4. status.php                       - Add/Delete Products, XS-XXXL Stock & Stock Out
+5. product_report.php               - Quantity, Profit & Loss Report
+6. checkout.php                     - Order Checkout with Auto Stock Deduction
+7. invoice.php                      - Printable Invoice (User & Admin)
+8. LOGIN_AND_HOME_UPDATE_GUIDE.txt  - This setup guide
+   + assets/uploads/                - Folder for uploaded product images

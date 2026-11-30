@@ -18,9 +18,10 @@ $(function () {
     const email = $("#loginEmail").val().trim();
     const password = $("#loginPassword").val();
     if (!email || !password) return showMessage("Please enter email and password.");
+    console.log("Logging in with:", email, password);
     $.post("login.php", {email, password}, function (res) {
       showMessage(res.message);
-      if (res.success) window.location.href = "home.php";
+      if (res.success) window.location.href = res.redirect || (res.role === "admin" ? "admin_panel.php" : "user_panel.php");
     }, "json").fail(() => showMessage("Server error. Please try again."));
   });
 

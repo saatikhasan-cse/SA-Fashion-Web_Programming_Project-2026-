@@ -26,15 +26,17 @@ if (!$name || !$passwordHash) {
     exit;
 }
 
-$stmt = $pdo->prepare("INSERT INTO users (name, email, password) VALUES (?, ?, ?)");
+$stmt = $conn->prepare("INSERT INTO users (name, email, password) VALUES (?, ?, ?)");
 try {
     $stmt->execute([$name, $email, $passwordHash]);
 } catch (PDOException $e) {
     echo json_encode(["success" => false, "message" => "This email may already be registered."]);
     exit;
 }
-$_SESSION["user_id"] = (int)$pdo->lastInsertId();
+$_SESSION["user_id"] = (int)$conn->lastInsertId();
 $_SESSION["user_name"] = $name;
+$_SESSION["user_email"] = $email;
+$_SESSION["role"] = "user";
 foreach (["email_otp", "otp_email", "otp_expiry", "pending_name", "pending_password"] as $key) unset($_SESSION[$key]);
 
 echo json_encode(["success" => true, "message" => "Email verified. Welcome to SA Fashion!", "redirect" => "home.php"]);

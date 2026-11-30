@@ -41,6 +41,14 @@ $(function () {
     $.getJSON("api.php", { action: "search", q }, function (data) {
       let html = "";
       data.products.forEach(p => {
+        const categories = ["Men's", "Women's", "Child's", "New Arrivals"];
+        if (q) {
+          if (categories.includes(q)) {
+            if (p.category !== q) return;
+          } else if (!p.name.toLowerCase().includes(q.toLowerCase()) && !p.category.toLowerCase().includes(q.toLowerCase())) {
+            return;
+          }
+        }
         html += `<article class="product-card"><img src="${p.image}" alt=""><div class="product-info"><small>${escapeHtml(p.category)}</small><h3>${escapeHtml(p.name)}</h3><b>৳${p.price.toLocaleString("en-US")}</b><button class="btn add-cart" data-id="${p.id}">Add to cart</button></div></article>`;
       });
       $("#productGrid").html(html || "<p>No products found.</p>");
