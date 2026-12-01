@@ -7,7 +7,6 @@ if (!isset($_SESSION['user_id']) || ($_SESSION['role'] ?? '') !== 'admin') {
     exit();
 }
 
-// Accurate Inventory, Sales, Cost, Profit, and Loss Query
 $sql = "
     SELECT 
         p.id,
@@ -41,10 +40,14 @@ $sql = "
 $result = $conn->query($sql);
 
 $rows = [];
-$grand_stock  = 0;
-$grand_sold   = 0;
-$grand_profit = 0.0;
-$grand_loss   = 0.0;
+$grand_buying  = 0.0;
+$grand_selling = 0.0;
+$grand_stock   = 0;
+$grand_sold    = 0;
+$grand_cost    = 0.0;
+$grand_sales   = 0.0;
+$grand_profit  = 0.0;
+$grand_loss    = 0.0;
 
 if ($result) {
     foreach ($result->fetchAll() as $r) {
@@ -52,10 +55,16 @@ if ($result) {
         $r['profit'] = $diff > 0 ? $diff : 0.0;
         $r['loss']   = $diff < 0 ? abs($diff) : 0.0;
 
-        $grand_stock  += intval($r['remaining_qty']);
-        $grand_sold   += intval($r['sold_qty']);
-        $grand_profit += $r['profit'];
-        $grand_loss   += $r['loss'];
+        $total_qty = intval($r['remaining_qty']) + intval($r['sold_qty']);
+
+        $grand_buying  += (float)$r['buying_price'] * $total_qty;
+        $grand_selling += (float)$r['selling_price'] * $total_qty;
+        $grand_stock   += intval($r['remaining_qty']);
+        $grand_sold    += intval($r['sold_qty']);
+        $grand_cost    += (float)$r['total_cost'];
+        $grand_sales   += (float)$r['total_sales'];
+        $grand_profit  += $r['profit'];
+        $grand_loss    += $r['loss'];
 
         $rows[] = $r;
     }
@@ -89,12 +98,58 @@ $net_result = $grand_profit - $grand_loss;
         table { width: 100%; border-collapse: collapse; min-width: 860px; }
         th, td { padding: 12px; border-bottom: 1px solid #e2e8f0; text-align: left; font-size: 14px; }
         th { background: #f8fafc; color: #475569; font-weight: 700; }
+        tfoot tr { background: #0f172a; color: #ffffff; font-weight: 700; }
+        tfoot td { border-top: 3px solid #2563eb; border-bottom: none; padding: 14px 12px; }
+        tfoot .profit { color: #4ade80; }
+        tfoot .loss { color: #f87171; }
+        .total-summary-box {
+            margin-top: 24px;
+            background: #0f172a;
+            color: #ffffff;
+            padding: 24px;
+            border-radius: 10px;
+            border-left: 6px solid #38bdf8;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+        }
+        .total-summary-box h3 {
+            margin: 0 0 16px;
+            font-size: 18px;
+            color: #38bdf8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+        }
+        .summary-item {
+            background: #1e293b;
+            padding: 14px 16px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+        }
+        .summary-item span {
+            display: block;
+            font-size: 12px;
+            color: #94a3b8;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        .summary-item strong {
+            font-size: 18px;
+            color: #f8fafc;
+        }
+        .summary-item strong.profit { color: #4ade80; }
+        .summary-item strong.loss { color: #f87171; }
         .btn-print { background: #2563eb; color: #fff; border: none; padding: 9px 18px; border-radius: 5px; cursor: pointer; font-weight: 600; font-size: 13px; }
         .btn-print:hover { background: #1d4ed8; }
         @media print {
             .navbar, .no-print { display: none !important; }
             body { background: #fff; }
-            .box, .card { box-shadow: none; border: 1px solid #cbd5e1; }
+            .box, .card, .total-summary-box { box-shadow: none; border: 1px solid #cbd5e1; }
+            tfoot tr, .total-summary-box, .summary-item { background: #f1f5f9 !important; color: #0f172a !important; }
+            .summary-item strong, tfoot td { color: #0f172a !important; }
         }
     </style>
 </head>
@@ -187,8 +242,63 @@ $net_result = $grand_profit - $grand_loss;
                 </tr>
             <?php endif; ?>
             </tbody>
+            <?php if (!empty($rows)): ?>
+            <tfoot>
+                <tr>
+                    <td>GRAND TOTAL</td>
+                    <td>BDT <?= number_format($grand_buying, 2) ?></td>
+                    <td>BDT <?= number_format($grand_selling, 2) ?></td>
+                    <td><?= intval($grand_stock) ?> pcs</td>
+                    <td><?= intval($grand_sold) ?> pcs</td>
+                    <td>BDT <?= number_format($grand_cost, 2) ?></td>
+                    <td>BDT <?= number_format($grand_sales, 2) ?></td>
+                    <td class="profit">BDT <?= number_format($grand_profit, 2) ?></td>
+                    <td class="loss">BDT <?= number_format($grand_loss, 2) ?></td>
+                </tr>
+            </tfoot>
+            <?php endif; ?>
         </table>
     </div>
+
+    <?php if (!empty($rows)): ?>
+    <div class="total-summary-box">
+        <h3>Grand Total Summary</h3>
+        <div class="summary-grid">
+            <div class="summary-item">
+                <span>Total Buying Value</span>
+                <strong>BDT <?= number_format($grand_buying, 2) ?></strong>
+            </div>
+            <div class="summary-item">
+                <span>Total Selling Value</span>
+                <strong>BDT <?= number_format($grand_selling, 2) ?></strong>
+            </div>
+            <div class="summary-item">
+                <span>Total Remaining Qty</span>
+                <strong><?= intval($grand_stock) ?> pcs</strong>
+            </div>
+            <div class="summary-item">
+                <span>Total Sold Qty</span>
+                <strong><?= intval($grand_sold) ?> pcs</strong>
+            </div>
+            <div class="summary-item">
+                <span>Total Cost (Sold)</span>
+                <strong>BDT <?= number_format($grand_cost, 2) ?></strong>
+            </div>
+            <div class="summary-item">
+                <span>Total Sales (Sold)</span>
+                <strong>BDT <?= number_format($grand_sales, 2) ?></strong>
+            </div>
+            <div class="summary-item">
+                <span>Total Profit</span>
+                <strong class="profit">BDT <?= number_format($grand_profit, 2) ?></strong>
+            </div>
+            <div class="summary-item">
+                <span>Total Loss</span>
+                <strong class="loss">BDT <?= number_format($grand_loss, 2) ?></strong>
+            </div>
+        </div>
+    </div>
+    <?php endif; ?>
 </div>
 
 </body>

@@ -8,7 +8,7 @@ if (!isset($_SESSION['user_id']) || ($_SESSION['role'] ?? '') !== 'admin') {
     exit();
 }
 
-$sizes = ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL'];
+$sizes = ['S', 'M', 'L', 'XL', 'XXL', 'XXXL'];
 $msg = '';
 $error = '';
 
@@ -40,10 +40,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_product'])) {
     }
 
     if ($error === '' && $name !== '' && $category !== '') {
-        $stmt = $pdo->prepare("INSERT INTO products (name, category, buying_price, selling_price, image) VALUES (?, ?, ?, ?, ?)");
+        $stmt = $conn->prepare("INSERT INTO products (name, category, buying_price, selling_price, image) VALUES (?, ?, ?, ?, ?)");
         if ($stmt->execute([$name, $category, $buying_price, $selling_price, $image_path])) {
-            $product_id = (int)$pdo->lastInsertId();
-            $stmt_size = $pdo->prepare("INSERT INTO product_sizes (product_id, size, quantity) VALUES (?, ?, ?)");
+            $product_id = (int)$conn->lastInsertId();
+            $stmt_size = $conn->prepare("INSERT INTO product_sizes (product_id, size, quantity) VALUES (?, ?, ?)");
             foreach ($sizes as $sz) {
                 $qty = max(0, intval($_POST['size_qty'][$sz] ?? 0));
                 $stmt_size->execute([$product_id, $sz, $qty]);
@@ -58,7 +58,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_product'])) {
 // 2. Update Size Stock Quantities
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_stock'])) {
     $product_id = intval($_POST['product_id']);
-    $stmt_up = $pdo->prepare("
+    $stmt_up = $conn->prepare("
         INSERT INTO product_sizes (product_id, size, quantity)
         VALUES (?, ?, ?)
         ON DUPLICATE KEY UPDATE quantity = VALUES(quantity)
@@ -73,7 +73,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_stock'])) {
 // 3. Delete Product
 if (isset($_GET['delete_id'])) {
     $del_id = intval($_GET['delete_id']);
-    $stmt = $pdo->prepare("DELETE FROM products WHERE id = ?");
+    $stmt = $conn->prepare("DELETE FROM products WHERE id = ?");
     $stmt->execute([$del_id]);
     header("Location: status.php?deleted=1");
     exit();
@@ -81,7 +81,7 @@ if (isset($_GET['delete_id'])) {
 
 // Load all products with size breakdown
 $products = [];
-$res = $pdo->query("SELECT * FROM products ORDER BY id DESC");
+$res = $conn->query("SELECT * FROM products ORDER BY id DESC");
 if ($res) {
     foreach ($res->fetchAll() as $p) {
         $p['sizes'] = array_fill_keys($sizes, 0);
@@ -90,7 +90,7 @@ if ($res) {
     }
 }
 
-$res_sizes = $pdo->query("SELECT * FROM product_sizes");
+$res_sizes = $conn->query("SELECT * FROM product_sizes");
 if ($res_sizes) {
     foreach ($res_sizes->fetchAll() as $ps) {
         if (isset($products[$ps['product_id']])) {
@@ -190,7 +190,7 @@ if ($res_sizes) {
             </div>
 
             <div style="margin-top: 16px;">
-                <label>Stock Quantity by Size (XS, S, M, L, XL, XXL, XXXL)</label>
+                <label>Stock Quantity by Size (S, M, L, XL, XXL, XXXL)</label>
                 <div class="size-grid">
                     <?php foreach ($sizes as $sz): ?>
                     <div>

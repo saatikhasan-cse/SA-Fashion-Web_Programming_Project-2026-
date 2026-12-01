@@ -99,6 +99,7 @@ input {
   background-position: center 34%;
   background-size: cover;
   background-repeat: no-repeat
+  transition: opacity 3s ease-in-out; 
 }
 
 .atik-hero .hero-slide.active {
