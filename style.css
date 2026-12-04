@@ -98,7 +98,7 @@ input {
   background-color: #aaa;
   background-position: center 34%;
   background-size: cover;
-  background-repeat: no-repeat
+  background-repeat: no-repeat;
   transition: opacity 3s ease-in-out; 
 }
 
@@ -119,7 +119,7 @@ input {
     linear-gradient(90deg,
       rgba(20, 17, 15, .70),
       rgba(20, 17, 15, .12)),
-    url('assets/Hero slideshow/atik-hero-3.jpg');
+    url('assets/Hero slideshow/atik-hero-4.jpg');
 
   /* background-size: contain;      /*  Shows the full picture without cropping */
   /* background-position: center;   /* Centers the picture */

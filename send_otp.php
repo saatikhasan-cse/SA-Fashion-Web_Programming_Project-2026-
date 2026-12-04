@@ -1,4 +1,6 @@
 <?php
+use PHPMailer\PHPMailer\PHPMailer;
+
 require "config.php";
 header("Content-Type: application/json");
 
@@ -24,7 +26,7 @@ require_once __DIR__ . '/vendor/autoload.php';
 
 $env = parse_ini_file(__DIR__ . '/.env');
 
-$mail = new PHPMailer\PHPMailer\PHPMailer(true);
+$mail = new PHPMailer(true);
 try {
     $mail->isSMTP();
     $mail->Host       = 'smtp.gmail.com';
