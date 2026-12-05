@@ -1,7 +1,7 @@
 <?php
 require 'config.php';
 
-// যদি ফর্ম সাবমিট হয়
+// if form is submitted, process the login
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     header("Content-Type: application/json");
     
@@ -36,7 +36,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             "success" => true,
             "message" => "Login successful.",
             "role" => $role,
-            "redirect" => $role === "admin" ? "admin_panel.php" : "user_panel.php"
+            "redirect" => $role === "admin" ? "admin_panel.php" : "home.php"
         ]);
         exit;
     } else {

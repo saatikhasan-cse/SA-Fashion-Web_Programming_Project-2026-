@@ -1,5 +1,4 @@
 $(function () {
-  // Simple two-slide hero slideshow.
   let slide = 0;
   const slides = $(".hero-slide");
   function showSlide(n) {
@@ -27,14 +26,27 @@ $(function () {
     return $("<div>").text(value).html();
   }
   $(document).on("click", ".add-cart", function () {
+    if (!isLoggedIn) {
+      window.location.href = "index.html";
+      return;
+    }
     $.post("api.php", { action: "add", id: $(this).data("id") }, loadCart, "json");
   });
   $(document).on("click", ".remove-cart", function () {
     $.post("api.php", { action: "remove", id: $(this).data("id") }, loadCart, "json");
   });
-  $("#cartOpen").on("click", () => { $("#cartDrawer, #cartOverlay").addClass("open"); loadCart(); });
+  $("#cartOpen").on("click", () => {
+    if (!isLoggedIn) {
+      window.location.href = "index.html";
+      return;
+    }
+    $("#cartDrawer, #cartOverlay").addClass("open");
+    loadCart();
+  });
   $("#cartClose, #cartOverlay").on("click", () => $("#cartDrawer, #cartOverlay").removeClass("open"));
-  loadCart();
+  if (isLoggedIn) {
+    loadCart();
+  }
 
   $("#searchInput").on("input", function () {
     const q = $(this).val();

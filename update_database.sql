@@ -25,7 +25,7 @@ CREATE TABLE IF NOT EXISTS products (
 CREATE TABLE IF NOT EXISTS product_sizes (
     id INT AUTO_INCREMENT PRIMARY KEY,
     product_id INT NOT NULL,
-    size ENUM('XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL') NOT NULL,
+    size ENUM('S', 'M', 'L', 'XL', 'XXL', 'XXXL') NOT NULL,
     quantity INT NOT NULL DEFAULT 0,
     UNIQUE KEY unique_product_size (product_id, size),
     CONSTRAINT fk_product_sizes_product

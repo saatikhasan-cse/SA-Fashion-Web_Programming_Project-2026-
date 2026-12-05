@@ -1,20 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Create an Account | SA Fashion</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body class="signup-page">
   <header class="signup-nav">
     <a class="signup-logo" href="index.html">SA <span>FASHION</span></a>
     <nav class="signup-links" aria-label="Main navigation">
       <a href="index.html">Home</a>
       <a href="home.php">Catalog</a>
-      <a href="home.php#categories">Woman</a>
-      <a href="home.php#categories">Man</a>
-      <a href="home.php#products">Search</a>
+      <a href="home.php">Woman</a>
+      <a href="home.php">Man</a>
+      <a href="home.php">Search</a>
     </nav>
     <div class="signup-nav-right">
       <button type="button" id="navSignIn">♙ Sign In</button>
@@ -37,7 +39,8 @@
         <div id="registerPanel">
           <h2>Create an account</h2>
           <p class="signup-intro">Enjoy new collections, special offers,<br>and a better shopping experience.</p>
-          <button class="google-button" type="button" id="googleButton"><span class="google-g">G</span> Continue with Google</button>
+          <button class="google-button" type="button" id="googleButton"><span class="google-g">G</span> Continue with
+            Google</button>
           <div class="or-divider"><span>OR</span></div>
           <form id="registerForm" class="signup-form" novalidate>
             <label for="regName">Full name</label>
@@ -45,11 +48,14 @@
             <label for="regEmail">Email</label>
             <input id="regEmail" name="email" type="email" placeholder="Enter email" autocomplete="email">
             <label for="regPassword">Password</label>
-            <div class="password-wrap"><input id="regPassword" name="password" type="password" placeholder="Create a password" autocomplete="new-password"><button type="button" class="show-password" data-target="regPassword" aria-label="Show password">◉</button></div>
+            <div class="password-wrap"><input id="regPassword" name="password" type="password"
+                placeholder="Create a password" autocomplete="new-password"><button type="button" class="show-password"
+                data-target="regPassword" aria-label="Show password">◉</button></div>
             <button class="create-account-button" type="submit">Create account</button>
           </form>
           <p class="switch-account">Already have an account? <button type="button" id="showLogin">Log in</button></p>
-          <p class="terms-note">By creating an account, you agree to our <a href="#">Terms of Service</a><br>and understand the <a href="#">Privacy Policy</a>.</p>
+          <p class="terms-note">By creating an account, you agree to our <a href="#">Terms of Service</a><br>and
+            understand the <a href="#">Privacy Policy</a>.</p>
         </div>
 
         <div id="loginPanel" hidden>
@@ -60,10 +66,13 @@
             <label for="loginEmail">Email</label>
             <input id="loginEmail" type="email" placeholder="Enter email" autocomplete="email">
             <label for="loginPassword">Password</label>
-            <div class="password-wrap"><input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password"><button type="button" class="show-password" data-target="loginPassword" aria-label="Show password">◉</button></div>
+            <div class="password-wrap"><input id="loginPassword" type="password" placeholder="Enter your password"
+                autocomplete="current-password"><button type="button" class="show-password" data-target="loginPassword"
+                aria-label="Show password">◉</button></div>
             <button class="create-account-button" type="submit">Sign in</button>
           </form>
-          <p class="switch-account">Don't have an account? <button type="button" id="showRegister">Create account</button></p>
+          <p class="switch-account">Don't have an account? <button type="button" id="showRegister">Create
+              account</button></p>
         </div>
         <p id="authMessage" class="message signup-message" aria-live="polite"></p>
       </div>
@@ -75,20 +84,21 @@
   <script>
     const registerPanel = document.getElementById('registerPanel');
     const loginPanel = document.getElementById('loginPanel');
-    function showLoginPanel() { registerPanel.hidden = true; loginPanel.hidden = false; document.getElementById('authMessage').textContent = ''; }
-    function showRegisterPanel() { loginPanel.hidden = true; registerPanel.hidden = false; document.getElementById('authMessage').textContent = ''; }
+    function showLoginPanel() {registerPanel.hidden = true; loginPanel.hidden = false; document.getElementById('authMessage').textContent = '';}
+    function showRegisterPanel() {loginPanel.hidden = true; registerPanel.hidden = false; document.getElementById('authMessage').textContent = '';}
     document.getElementById('showLogin').addEventListener('click', showLoginPanel);
     document.getElementById('navSignIn').addEventListener('click', showLoginPanel);
     document.getElementById('showRegister').addEventListener('click', showRegisterPanel);
     document.getElementById('googleButton').addEventListener('click', function () {
       document.getElementById('authMessage').textContent = 'Google sign-in is a visual placeholder and has not been connected yet.';
     });
-    document.querySelectorAll('.show-password').forEach(function(button) {
-      button.addEventListener('click', function() {
+    document.querySelectorAll('.show-password').forEach(function (button) {
+      button.addEventListener('click', function () {
         const field = document.getElementById(button.dataset.target);
         field.type = field.type === 'password' ? 'text' : 'password';
       });
     });
   </script>
 </body>
+
 </html>

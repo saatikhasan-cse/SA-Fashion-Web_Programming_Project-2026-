@@ -1,9 +1,11 @@
 <?php
 require "config.php";
-if (empty($_SESSION["user_id"])) {
-  header("Location: index.html");
-  exit;
-}
+// condition to check if the user is logged in, if not redirect to login page
+
+// if (empty($_SESSION["user_id"])) {
+//   header("Location: index.html");
+//   exit;
+// }
 require "products_data.php";
 ?>
 <!DOCTYPE html>
@@ -15,6 +17,9 @@ require "products_data.php";
   <title>SA Fashion | Home</title>
   <link rel="stylesheet" href="style.css">
 </head>
+<script>
+    const isLoggedIn = <?php echo isset($_SESSION['user_id']) ? 'true' : 'false'; ?>;
+</script>
 
 <body>
   <header class="navbar"><a class="brand" href="home.php">SA <span>FASHION</span></a>
@@ -22,12 +27,31 @@ require "products_data.php";
       <a href="home.php">Home</a><a href="#categories">Categories</a><a href="new_in.php">New Arrivals</a>
       <?php if (($_SESSION['role'] ?? '') === 'admin'): ?>
         <a href="admin_panel.php">Admin Panel</a>
-    <?php elseif (isset($_SESSION['user_id'])): ?>
+      <?php elseif (isset($_SESSION['user_id'])): ?>
         <a href="user_panel.php">User Panel</a>
         <a href="checkout.php">Checkout</a>
-    <?php endif; ?>
+      <?php endif; ?>
     </nav>
-    <div class="nav-right"><span>Hello, <?= htmlspecialchars($_SESSION["user_name"]) ?></span><button id="cartOpen" class="cart-button">Cart (<b id="cartCount">0</b>)</button><a href="logout.php">Logout</a></div>
+    <div class="nav-right">
+      <!-- Easily anyone can see my website without logging in... -->
+      <?php
+      if (isset($_SESSION['user_name'])) { ?>
+        <span>Hello, <?= htmlspecialchars($_SESSION["user_name"]) ?></span>
+      <?php } ?>
+
+      <!-- <button id="cartOpen" class="cart-button">Cart (<b id="cartCount">0</b>)</button> -->
+
+      <?php if (isset($_SESSION['user_id'])) { ?>
+        <button id="cartOpen" class="cart-button">Cart (<span id="cartCount">0</span>)</button>
+      <?php } else { ?>
+        <a href="index.html" class="cart-button">Cart (0)</a>
+      <?php } ?>
+
+      <?php
+      if (isset($_SESSION['user_name'])) { ?>
+        <a href="logout.php">Logout</a>
+    </div>
+  <?php } ?>
   </header>
   <section class="hero atik-hero">
 

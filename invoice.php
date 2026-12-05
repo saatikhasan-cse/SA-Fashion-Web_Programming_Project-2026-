@@ -67,8 +67,9 @@ $items = $stmt_items->fetchAll();
 
 <div class="invoice-box">
     <div class="header">
-        <div class="brand">
-            <h1>SA FASHION</h1>
+        <div  class="brand">
+            <img src="assets/logo.png" alt="Logo" style="height: 80px;">
+            <h1 style="margin: 0;"><span style="color: #000000;">SA</span> <span style="color: #9b6b4b;">FASHION</span></h1>
             <p>Dhaka, Bangladesh | saatikhasan502@gmail.com</p>
         </div>
         <div class="meta">
